@@ -1,9 +1,11 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeepSeek Monitor</title><link rel="stylesheet" href="popup.css"></head>
-<body><header><h1>DeepSeek Monitor</h1><small>v0.1.0 · local only</small></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeepSeek Monitor</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><div><h1>DeepSeek Monitor</h1><small>v0.2.0 · local only</small></div><div class="row"><button id="settingsToggle" aria-expanded="false">Settings</button><button id="close" hidden aria-label="Close panel">×</button></div></header>
 <p id="status" role="status">Checking tab…</p><div class="row"><button id="toggle" disabled>Start recording</button><button id="refresh">Refresh</button></div>
-<hr><label for="records">Saved replies</label><select id="records"><option value="">No captures</option></select>
-<label for="version">Snapshot</label><select id="version"><option value="latest">Latest observed</option><option value="longest">Longest observed</option><option value="beforeRewrite">Before rewrite</option></select>
-<p id="detail"></p><textarea id="preview" readonly aria-label="Saved response" placeholder="Captured text will appear here."></textarea>
-<div class="row"><button id="copy" disabled>Copy</button><button id="export" disabled>Export TXT</button><button id="clear">Clear history</button></div><p id="notice" role="status"></p>
-<script src="popup.js"></script></body></html>
+<section id="settings" hidden><h2>Settings</h2><label class="check"><input id="floating" type="checkbox"> Show floating button</label><label class="check"><input id="auto" type="checkbox"> Automatically record responses</label><label class="check"><input id="remember" type="checkbox"> Remember automatic recording after browser restart</label>
+<label for="position">Floating button position</label><select id="position"><option value="right">Bottom right (raised)</option><option value="left">Bottom left (raised)</option><option value="top-right">Top right</option><option value="top-left">Top left</option></select>
+<label for="max">Maximum saved replies (1–250)</label><input id="max" type="number" min="1" max="250" value="25"><small>Oldest entries are removed when the limit or storage budget is reached.</small><button id="saveSettings">Save settings</button></section>
+<hr><label for="search">Saved replies</label><input id="search" type="search" placeholder="Search captured text…" autocomplete="off"><p id="count"></p><select id="records" aria-label="Select saved reply"><option value="">No captures</option></select>
+<div class="label">View saved snapshot</div><div id="versions" class="segments" role="group" aria-label="View saved snapshot"><button data-version="latest" aria-pressed="false">Latest</button><button data-version="longest" aria-pressed="false">Longest</button><button data-version="beforeRewrite" aria-pressed="false">Before rewrite</button></div>
+<p id="detail"></p><div class="row format"><label for="format">Format</label><select id="format"><option value="text">Plain text</option><option value="markdown">Markdown</option></select></div><textarea id="preview" readonly aria-label="Saved response" placeholder="Captured text will appear here."></textarea>
+<div class="row actions"><button id="copy" disabled>Copy</button><button id="export" disabled>Export TXT</button><button id="clear">Clear history</button></div><p id="notice" role="status"></p>
+<script src="core.js"></script><script src="popup.js"></script></body></html>
