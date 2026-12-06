@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeepSeek Monitor</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><h1>DeepSeek Monitor</h1><small>v0.1.0 · local only</small></header>
+<p id="status" role="status">Checking tab…</p><div class="row"><button id="toggle" disabled>Start recording</button><button id="refresh">Refresh</button></div>
+<hr><label for="records">Saved replies</label><select id="records"><option value="">No captures</option></select>
+<label for="version">Snapshot</label><select id="version"><option value="latest">Latest observed</option><option value="longest">Longest observed</option><option value="beforeRewrite">Before rewrite</option></select>
+<p id="detail"></p><textarea id="preview" readonly aria-label="Saved response" placeholder="Captured text will appear here."></textarea>
+<div class="row"><button id="copy" disabled>Copy</button><button id="export" disabled>Export TXT</button><button id="clear">Clear history</button></div><p id="notice" role="status"></p>
+<script src="popup.js"></script></body></html>
