@@ -1,6 +1,6 @@
 # DeepSeek Monitor
 
-Standalone local-first Chromium extension for opt-in recording of visible DeepSeek replies. No dependencies or build step. Version **0.2.0**.
+Standalone local-first Chromium extension for opt-in recording of visible DeepSeek replies. No dependencies or build step. Version **0.2.1**.
 
 ## Install / update
 
@@ -21,4 +21,4 @@ Passive DOM observation only. No network interception, extra requests, credentia
 
 ## Tests
 
-Run `node --test tests/core.test.cjs` on Node 18+. Browser smoke tests: open both viewers, toggle recording, generate an ordinary reply, edit a benign rendered answer using developer tools to simulate a rewrite, inspect snapshots, search, copy/export TXT/MD, change button placement, hide and restore it from the toolbar, reduce retention, test auto across reload and chat switching, test remember across restart, clear history, and verify old history remains after upgrade.
+Run `node --test tests/*.test.cjs` on Node 18+. Browser smoke tests: open both viewers, toggle recording, generate an ordinary reply, edit a benign rendered answer using developer tools to simulate a rewrite, inspect snapshots, search, copy/export TXT/MD, change button placement, hide and restore it from the toolbar, reduce retention, test auto across reload and chat switching, test remember across restart, clear history, and verify old history remains after upgrade.

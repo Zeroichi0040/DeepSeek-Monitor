@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Fix shared global declarations preventing popup and background initialization.
+- Mount the floating button even if loading settings fails.
+- Add startup regression tests for shared script contexts.
+
 ## 0.2.0
 
 - Floating viewer, explicit snapshot tabs, searchable history and placement settings.

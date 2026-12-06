@@ -1,3 +1,5 @@
+(() => {
+"use strict";
 /* Pure snapshot reducer. No browser APIs. */
 function evolve(previous, raw, now, markdown) {
   const limit = 20000;
@@ -20,3 +22,5 @@ function snapshotVersion(r){return r?.beforeRewrite?"beforeRewrite":r?.longest?"
 function matchesSearch(r,q){const n=q.trim().toLowerCase();return !n||[r.latest,r.longest,r.beforeRewrite,r.path].some(x=>typeof x==="string"&&x.toLowerCase().includes(n));}
 const api={evolve,normalizeSettings,retentionKeys,snapshotVersion,matchesSearch};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else globalThis.DSMCore=api;
+
+})();

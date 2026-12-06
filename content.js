@@ -159,7 +159,7 @@
     else if(message.type!=="status")return;
     reply(status());
   });
-  chrome.runtime.sendMessage({type:"getConfig"}).then(r=>{if(r?.ok&&!gotConfig)applyConfig(r.settings);}).catch(()=>renderButton());
+  chrome.runtime.sendMessage({type:"getConfig"}).then(r=>{if(!gotConfig){if(r?.ok)applyConfig(r.settings);else renderButton();}}).catch(()=>renderButton());
   addEventListener("pagehide",()=>{disposed=true;clearTimeout(restartTimer);stop();closePanel();});
   addEventListener("pageshow",e=>{if(e.persisted){disposed=false;chrome.runtime.sendMessage({type:"getConfig"}).then(r=>{if(r?.ok)applyConfig(r.settings);}).catch(()=>{});}});
 })();

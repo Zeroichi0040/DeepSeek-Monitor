@@ -7,7 +7,7 @@ async function rpc(type,extra={}){const r=await chrome.runtime.sendMessage({type
 function notice(s){$("notice").textContent=s;}
 async function status(command="status"){
  try{const {status:s}=await rpc(command);if(!s)throw Error("No recorder");armed=s.armed;$("toggle").disabled=false;$("toggle").textContent=armed?"Stop recording":"Start recording";$("status").textContent=(armed?"● Recording this tab":"Recording off")+(s.selectorFound?" · answer detected":" · no answer detected")+(s.error?" · "+s.error:"");}
- catch{armed=false;$("toggle").disabled=true;$("status").textContent="Open or refresh chat.deepseek.com to record.";}
+ catch(e){armed=false;$("toggle").disabled=true;$("status").textContent="Cannot connect to recorder. Refresh DeepSeek and try again.";notice(String(e.message||e));}
 }
 function preview(){
  const r=records.find(x=>x.id===selected);if(!chosen)version=snapshotVersion(r);
